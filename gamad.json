@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0",
+  "name": "gamad-wordpress",
+  "artifact_type": "docker-compose",
+  "source_ref": { "type": "branch", "value": "main" },
+  "runtime": { "compose_file": "docker-compose.yml", "ports": { "web": 80 } },
+  "env": [
+    { "name": "WORDPRESS_DB_HOST", "required": true, "secret": false, "default": "db" },
+    { "name": "WORDPRESS_DB_NAME", "required": true, "secret": false, "default": "wordpress" },
+    { "name": "WORDPRESS_DB_USER", "required": true, "secret": true },
+    { "name": "WORDPRESS_DB_PASSWORD", "required": true, "secret": true },
+    { "name": "MYSQL_ROOT_PASSWORD", "required": true, "secret": true }
+  ],
+  "health": { "checks": [{ "name": "web", "path": "/wp-login.php", "expected_status": 200, "timeout_s": 60 }] },
+  "policies": { "ban_latest": false, "on_error_stop": true }
+}
